@@ -4,8 +4,6 @@
 ## ROS Embedded NuttX
 Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
 
-Layers:
-
 |              Layers             |
 ----------------------------------
 |           application           |
@@ -31,5 +29,5 @@ We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DD
 
 # Data Distribution Layer (DDS)
 The goal of DDS is to facilitate the efficient distribution of data in a distributed system, i.e. DDS creates a global data space that any participant can read and write efficiently.
-DDS realizes the data distribution using the publish-subscribe system that is composed of processes, each running in a separate address space possibly on different computers.
-Each of these processes are referred to as a participant, which may simultaneously publish and subscribe to information.
+
+DDS realizes the data distribution using the publish-subscribe system that is composed of processes, each running in a separate address space possibly on different computers. Each of these processes are referred to as a participant, which may simultaneously publish and subscribe to information.
