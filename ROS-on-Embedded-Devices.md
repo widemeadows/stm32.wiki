@@ -13,10 +13,30 @@
 |Development Status     |Alpha release, official release ongoing|   ?   |
 
 ## Rosc
+- a dependency-free ROS 1.0 client implementation in C.
+- catkin is required to build.
+- aims to support embedded systems.
+- supports subscribers and publishers.
+- sends messages using ethernet.
+- uses xmlrpc.
+- Linux required or code needs to be ported to FreeRTOS.
+
+See https://github.com/synapticon/rosc.
+
 ## Rosserial
+- allows electronics to talk directly to the rest of the ROS system.
+- they can use topics, services, and the logging features of ROS.
+- sends messages using the serial connection.
+- one node on the embedded system.
+- a client application that forwards the messages from the embedded system to the rest of the ROS.
+
+See https://github.com/ros-drivers/rosserial and http://wiki.ros.org/rosserial_arduino/Tutorials.
 ## uROSnode
+uROSnode is a middleware targeted to embedded systems which need to communicate with ROS, in a lightweight and fast way. It is developed in pure ANSI C, which makes it easily portable and optimizable by almost all the embedded system compilers. See: https://github.com/openrobots-dev/uROSnode.
 ## ROS Embedded NuttX
-Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
+Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. 
+
+See https://github.com/ros2/ros2_embedded_nuttx.
 
 |              Layers             |
 ----------------------------------
