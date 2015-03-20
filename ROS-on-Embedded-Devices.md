@@ -14,6 +14,7 @@
 
 ## Rosc
 ## Rosserial
+## uROSnode
 ## ROS Embedded NuttX
 Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
 
