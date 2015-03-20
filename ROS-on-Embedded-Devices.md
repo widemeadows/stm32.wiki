@@ -11,7 +11,6 @@ Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM3
 |            DDS (Tinq)           |
 |          RTOS (NuttX)           |
 |        Hardware (STM32F4)       |
-----------------------------------
 
 ### Meeting with Victor Mayoral Vilchez
 Victor implemented a ROS 2.0 prototype for embedded systems that consists of the following layers:
@@ -32,6 +31,6 @@ The goal of DDS is to facilitate the efficient distribution of data in a distrib
 
 DDS realizes the data distribution using the publish-subscribe system that is composed of processes, each running in a separate address space possibly on different computers. Each of these processes are referred to as a participant, which may simultaneously publish and subscribe to information.
 ## Tinq
-Tinq is completely based on the Qeo publish/subcribe framework produced by Technicolor. See https://github.com/brunodebus/tinq-core.
+Tinq is a free DDS implementation and is completely based on the Qeo publish/subcribe framework produced by Technicolor. See https://github.com/brunodebus/tinq-core.
 
-For the discussion of porting Tinq into NuttX: https://github.com/brunodebus/tinq-core/issues/7.
+Tinq normally requires a Linux platform. For the discussion of porting Tinq into NuttX: https://github.com/brunodebus/tinq-core/issues/7.
