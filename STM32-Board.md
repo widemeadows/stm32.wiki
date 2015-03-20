@@ -1,0 +1,18 @@
+# ROS on Embedded Devices
+## Several Approaches for Porting ROS on Embedded Systems
+### Rosc & Rosbridge
+### Rosserial
+### ROS Embedded NuttX
+#### Meeting with Victor Mayoral Vilchez
+Victor implemented a ROS 2.0 prototype for embedded systems that consists of the following layers:
+- Hardware (STM32F4Discovery or STM3240GEval).
+- Real-time OS (NuttX) that is a POSIX-compliant API, therefore it supports threading mechanisms.
+- DDS implementation, which is called Tinq. More on this: https://github.com/brunodebus/tinq-core. And porting into NuttX: https://github.com/brunodebus/tinq-core/issues/7.
+- RCL, i.e. ROS Client Library. This library declares classes and methods as in the ROS 2.0 C++ so that ROS developers can write the same code for the embedded device without any need of modification. The purpose of this library is a minimal bastraction of the DDS layer, i.e. developers only have to use RCL routines without having to know the internal details of DDS.
+- ROS 2.0 applications. Currently, there are several example applications, which have only one node running in the system.
+
+Victor basically ported Tinq into NuttX by implementing UDP buffering/queuing/select. A real-time evaluation has not been done, however. The RCL is also not implemented completely, the current code should rather be considered as a prototype. It seems to be possible, though, to use the original roscpp (ROS 2.0) that Dirk Thomas has introduced recently, since the RCL is based on DDS. In Victor's project, there are example applications such as ROSIMU subscriber and publisher that are able to pass acceleration messages between two STM32 boards or between a PC and an STM32 board. 
+
+As Morgan Quigley had already mentioned, Victor told us that the most recent version of NuttX implements UDP Queuing. Apparently, one has to deal with both this sort of UDP queuing and Victor's implementation in order to make sure that transferring messages satistfies the specified real-time requirements. According to Victor, the current ROS 2.0 Embedded NuttX is able to send/receive data in real-time with a rate of 70 Hz. Also, since NuttX is a real-time OS, satisfying real-time conditions for internal tasks, which do not use the network (e.g. 1 ms tasks), should be easy to realize, which of course depends on the processor.
+
+We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DDS implementation relies on POSIX threading & synchronization mechanisms. See the discussion on https://github.com/brunodebus/tinq-core/issues/7. A DDS implementation on Tinq should still be possible, though.
