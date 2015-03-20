@@ -24,7 +24,7 @@ Victor basically ported Tinq into NuttX by implementing UDP buffering/queuing/se
 
 As Morgan Quigley had already mentioned, Victor told us that the most recent version of NuttX implements UDP Queuing. Apparently, one has to deal with both this sort of UDP queuing and Victor's implementation in order to make sure that transferring messages satistfies the specified real-time requirements. According to Victor, the current ROS 2.0 Embedded NuttX is able to send/receive data in real-time with a rate of 70 Hz. Also, since NuttX is a real-time OS, satisfying real-time conditions for internal tasks, which do not use the network (e.g. 1 ms tasks), should be easy to realize, which of course depends on the processor.
 
-We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DDS implementation relies on POSIX threading & synchronization mechanisms. See the discussion on https://github.com/brunodebus/tinq-core/issues/7. A DDS implementation on Tinq should still be possible, though.
+We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DDS implementation relies on POSIX threading & synchronization mechanisms. See the discussion on https://github.com/brunodebus/tinq-core/issues/7. A DDS implementation on FreeRTOS should still be possible, though.
 
 # Data Distribution Layer (DDS)
 The goal of DDS is to facilitate the efficient distribution of data in a distributed system, i.e. DDS creates a global data space that any participant can read and write efficiently.
