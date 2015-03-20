@@ -2,7 +2,19 @@
 ## Rosc & Rosbridge
 ## Rosserial
 ## ROS Embedded NuttX
-Prototype of ROS 2.0 for embedded systems using NuttX, Tinq and, the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
+Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
+
+Layers:
+
+|              Layers             |
+----------------------------------
+|           application           |
+|               rcl               |
+|            DDS (Tinq)           |
+|          RTOS (NuttX)           |
+|        Hardware (STM32F4)       |
+----------------------------------
+
 ### Meeting with Victor Mayoral Vilchez
 Victor implemented a ROS 2.0 prototype for embedded systems that consists of the following layers:
 - Hardware (STM32F4Discovery or STM3240GEval).
@@ -16,3 +28,8 @@ Victor basically ported Tinq into NuttX by implementing UDP buffering/queuing/se
 As Morgan Quigley had already mentioned, Victor told us that the most recent version of NuttX implements UDP Queuing. Apparently, one has to deal with both this sort of UDP queuing and Victor's implementation in order to make sure that transferring messages satistfies the specified real-time requirements. According to Victor, the current ROS 2.0 Embedded NuttX is able to send/receive data in real-time with a rate of 70 Hz. Also, since NuttX is a real-time OS, satisfying real-time conditions for internal tasks, which do not use the network (e.g. 1 ms tasks), should be easy to realize, which of course depends on the processor.
 
 We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DDS implementation relies on POSIX threading & synchronization mechanisms. See the discussion on https://github.com/brunodebus/tinq-core/issues/7. A DDS implementation on Tinq should still be possible, though.
+
+# Data Distribution Layer (DDS)
+The goal of DDS is to facilitate the efficient distribution of data in a distributed system, i.e. DDS creates a global data space that any participant can read and write efficiently.
+DDS realizes the data distribution using the publish-subscribe system that is composed of processes, each running in a separate address space possibly on different computers.
+Each of these processes are referred to as a participant, which may simultaneously publish and subscribe to information.
