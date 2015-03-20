@@ -3,6 +3,7 @@
 ### Rosc & Rosbridge
 ### Rosserial
 ### ROS Embedded NuttX
+Prototype of ROS 2.0 for embedded systems using NuttX, Tinq and, the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
 #### Meeting with Victor Mayoral Vilchez
 Victor implemented a ROS 2.0 prototype for embedded systems that consists of the following layers:
 - Hardware (STM32F4Discovery or STM3240GEval).
