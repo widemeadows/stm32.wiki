@@ -31,3 +31,7 @@ We also asked Victor why he chose NuttX but not FreeRTOS. He told us that the DD
 The goal of DDS is to facilitate the efficient distribution of data in a distributed system, i.e. DDS creates a global data space that any participant can read and write efficiently.
 
 DDS realizes the data distribution using the publish-subscribe system that is composed of processes, each running in a separate address space possibly on different computers. Each of these processes are referred to as a participant, which may simultaneously publish and subscribe to information.
+## Tinq
+Tinq is completely based on the Qeo publish/subcribe framework produced by Technicolor. See https://github.com/brunodebus/tinq-core.
+
+For the discussion of porting Tinq into NuttX: https://github.com/brunodebus/tinq-core/issues/7.
