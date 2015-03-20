@@ -1,5 +1,17 @@
 # Several Approaches for Porting ROS on Embedded Systems
-## Rosc & Rosbridge
+
+|                       |    rosc   |  rosserial |
+------------------------|-----------|-------------
+|ROS Version            |    1.0    |     1.0    |
+|Platforms              |Linux      |     Embedded Linux, Arduino, XBee    |
+|Code language          |C          |     C++   |
+|Messages sent via      |Ethernet(TCP/IP)|     Serial Communication (UART)   |
+|Interaction with master|Direct interaction using XMLRPC|     Messages are sent to/received from a server on the host PC that interacts with master    |
+|HW OS Abstraction      |Not yet          |Yes (although very primitive)   |
+|How to build           |Catkin|Using Arduino IDE or self-created makefile for the platform    |
+|Documentation          |Missing documentation about how to build/how to run nodes. No comments in the source code, functions are not self-explanatory|    Arduino and AVR version are well-documented. Lots of comments in the source code, functions/classes are self-explanatory    |
+|Development Status     |Alpha release, official release ongoing|   ?   |
+
 ## Rosserial
 ## ROS Embedded NuttX
 Prototype of ROS 2.0 for embedded systems using NuttX, Tinq, and the boards STM32F4Discovery and STM3240GEval. See https://github.com/ros2/ros2_embedded_nuttx.
