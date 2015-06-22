@@ -1,12 +1,13 @@
 ## Required Hardware
-### Microcontroller
+### Embedded platform
 ![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
 
 The embedded software runs on an STM32F4Discovery board. For further details:
 http://www.st.com/stm32f4-discovery
 http://www.st.com/web/catalog/tools/FM116/SC959/SS1532/LN1848/PF252419
 ### USB cable
-The host computer needs to be connected to the STM32F4Discovery platform via USB cable, which should be included in the STM32F4Discovery accesory kit.
+For powering up and flashing software, the host computer needs to be connected to the STM32F4Discovery platform via USB cable, which is typically included in the STM32F4Discovery accesory kit.
+
 ### Ethernet cable
 ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected to a host computer, on which there is a ROS master.
 
