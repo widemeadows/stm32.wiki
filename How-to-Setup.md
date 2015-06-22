@@ -1,3 +1,22 @@
+## Required Hardware
+# Microcontroller
+![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
+
+The embedded software runs on an STM32F4Discovery board. For further details:
+http://www.st.com/stm32f4-discovery
+http://www.st.com/web/catalog/tools/FM116/SC959/SS1532/LN1848/PF252419
+# USB cable
+The host computer needs to be connected to the STM32F4Discovery platform via USB cable, which should be included in the STM32F4Discovery accesory kit.
+# Ethernet cable
+ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected to a host computer, on which there is a ROS master.
+
+# Optional: Ultrasonic sensor HC-SR04
+![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/HC-SR04.jpg)
+
+The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasound sensor is being used, HC-SR04 library may have to be modified.
+
+# Optional: IMU sensor
+
 ## Download and install CodeSourcery ARM Toolchain (Compiler)
 
 Download the compiler from here:
@@ -84,8 +103,6 @@ user@linux:/home/user/workspace/stm32/bin$ make flash
 ## System settings
 ### IP address
 Currently, STM32F4Discovery has the static IP address 10.3.84.99 and expects the remote device to have an IP address 10.3.84.100. For interfacing it with your computer, go to your network settings and set static IP address 10.3.84.100 with netmask 255.255.255.0.
-
-![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
 
 ### Pin locations for ultrasound sensor HC-SR04
 HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect Trigger to PC6 and Echo to PA0 on STM32F4Discovery.
