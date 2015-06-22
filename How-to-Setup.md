@@ -47,16 +47,22 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
 
 ### Download and install STLink flash programmer software
+Create a directory named src and clone stlink software there. 
 ```
 user@linux:~$ mkdir src
 user@linux:~$ cd src
 user@linux:~/src$ git clone git://github.com/texane/stlink.git
+```
+
+Go to the stlink directory and compile the software.
+```
 user@linux:~/src$ cd stlink
 user@linux:~/src/stlink$ ./autogen.sh
 user@linux:~/src/stlink$ ./configure
 user@linux:~/src/stlink$ make
 ```
 
+Create an stlink directory in /opt/, copy stlink executables there, and set necessary environment variables.
 ```
 root@linux:~$ mkdir /opt/stlink
 root@linux:~$ cd /opt/stlink
@@ -73,7 +79,7 @@ user@linux:/home/user/workspace$ git clone ...
 user@linux:/home/user/workspace$ cd stm32
 ```
 
-Then create a folder named bin and go into that folder.
+Then create a folder named bin and go to that directory.
 ```
 user@linux:/home/user/workspace/stm32$ mkdir bin
 user@linux:/home/user/workspace/stm32$ cd bin
