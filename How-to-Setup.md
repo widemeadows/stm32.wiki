@@ -3,13 +3,15 @@
 Download the compiler from here:
 https://sourcery.mentor.com/sgpp/lite/arm/portal/package9740/public/arm-none-eabi/arm-2011.09-69-arm-none-eabi-i686-pc-linux-gnu.tar.bz2
 
-Then install the compiler using below commands.
+Then extract the compiler software into /opt/CodeSourcery directory.
 ```
 root@linux:/home/user/Downloads$ mkdir /opt/CodeSourcery
 root@linux:/home/user/Downloads$ cd /opt/CodeSourcery
 root@linux:/opt/CodeSourcery$ tar xvf /home/user/Downloads/arm-2011.09-69-arm-none-eabi-i686-pc-linux-gnu.tar.bz2
-root@linux:/opt/CodeSourcery$ ls
-arm-2011.09
+```
+
+Afterwards, set environment variables and verify that you have the correct arm-none-eabi-gcc in your system. If you do not set environment variables for the binaries, you will have to specify the toolchain path in CMakeLists.txt before compiling.
+```
 root@linux:/opt/CodeSourcery$ echo PATH=\"$PATH:/opt/CodeSourcery/arm-2011.09/bin\" >> /etc/environment
 root@linux:/opt/CodeSourcery$ source /etc/environment
 root@linux:/opt/CodeSourcery$ arm-none-eabi-gcc --version
@@ -52,10 +54,17 @@ user@linux:/home/user/workspace$ git clone ...
 user@linux:/home/user/workspace$ cd stm32
 ```
 
-Then create a folder named bin and go to that directory.
+Then create a directory named bin and go to that directory.
 ```
 user@linux:/home/user/workspace/stm32$ mkdir bin
 user@linux:/home/user/workspace/stm32$ cd bin
+```
+
+If your system cannot locate arm gcc binaries by default, you have to specify the absolute path for the toolchain in CMakeLists.txt. For this, open CMakeLists.txt and modify the following lines accordingly. (# means that the line is commented out.)
+```
+# Default toolchain path
+#set(TOOLCHAIN_PATH "/opt/CodeSourcery/arm-2011.09/bin/")
+set(TOOLCHAIN_PATH "")
 ```
 
 Afterwards, call cmake command to generate a makefile.
