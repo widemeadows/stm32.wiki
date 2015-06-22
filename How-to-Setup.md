@@ -53,18 +53,17 @@ First, clone this repository to your workspace.
 user@linux:/home/user/workspace$ git clone ...
 user@linux:/home/user/workspace$ cd stm32
 ```
-
-Then create a directory named bin and go to that directory.
-```
-user@linux:/home/user/workspace/stm32$ mkdir bin
-user@linux:/home/user/workspace/stm32$ cd bin
-```
-
 If your system cannot locate arm gcc binaries by default, you have to specify the absolute path for the toolchain in CMakeLists.txt. For this, open CMakeLists.txt and modify the following lines accordingly. (# means that the line is commented out.)
 ```
 # Default toolchain path
 #set(TOOLCHAIN_PATH "/opt/CodeSourcery/arm-2011.09/bin/")
 set(TOOLCHAIN_PATH "")
+```
+
+Then create a directory named bin and go to that directory.
+```
+user@linux:/home/user/workspace/stm32$ mkdir bin
+user@linux:/home/user/workspace/stm32$ cd bin
 ```
 
 Afterwards, call cmake command to generate a makefile.
