@@ -4,6 +4,7 @@
 
 The embedded software runs on an STM32F4Discovery board. For further details:
 http://www.st.com/stm32f4-discovery
+
 http://www.st.com/web/catalog/tools/FM116/SC959/SS1532/LN1848/PF252419
 ### USB cable
 For powering up and flashing software, the host computer needs to be connected to the STM32F4Discovery platform via USB cable, which is typically included in the STM32F4Discovery accesory kit.
