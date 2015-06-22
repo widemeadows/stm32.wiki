@@ -85,5 +85,7 @@ user@linux:/home/user/workspace/stm32/bin$ make flash
 ### IP address
 Currently, STM32F4Discovery has the static IP address 10.3.84.99 and expects the remote device to have an IP address 10.3.84.100. For interfacing it with your computer, go to your network settings and set static IP address 10.3.84.100 with netmask 255.255.255.0.
 
+![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
+
 ### Pin locations for ultrasound sensor HC-SR04
 HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect Trigger to PC6 and Echo to PA0 on STM32F4Discovery.
