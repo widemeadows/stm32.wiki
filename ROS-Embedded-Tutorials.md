@@ -6,7 +6,7 @@ Currently, STM32F4Discovery has the static IP address 10.3.84.99 and expects the
 HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect VCC to STM32F4Discovery's 5V power supply and GND to STM32F4Discovery's ground pin. Then you should connect Trigger to PC6 and Echo to PA0 on STM32F4Discovery.
 
 ### Pin Locations for IMU Sensor MPU-6050
-MPU-6050 has five pins that we will use: VCC (5V), ground, SCL (I2C clock), SDA (I2C data), ADD (address). You should connect VCC to STM32F4Discovery's 5V power supply and GND to STM32F4Discovery's ground pin. In order MPU-6050's address being 0x68, which is currently hard-coded in MPU-6050 library in the software, you should connect ADD to STM32F4Discovery's ground pin as well.
+MPU-6050 has five pins that we will use: VCC (5V), ground, SCL (I2C clock), SDA (I2C data), and ADD (address). You should connect VCC to STM32F4Discovery's 5V power supply and GND to STM32F4Discovery's ground pin. In order MPU-6050's address being 0x68, which is currently hard-coded in MPU-6050 library in the software, you should connect ADD to STM32F4Discovery's ground pin as well.
 
 I2C requires two pull-up resistors to be connected between SCL-5V and SDA-5V respectively. We currently use two 10kOhm resistors. After connecting pull-up resistors, connect SCL to PB6 and SDA to PB7 on STM32F4Discovery.
 
