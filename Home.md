@@ -106,5 +106,3 @@ For flashing the code to an STM32F4Discovery, connect the board to computer's US
 ```
 user@linux:/home/user/workspace/stm32/bin$ make flash
 ```
-
-## ROS Embedded Tutorial
