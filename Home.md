@@ -12,7 +12,7 @@ http://www.st.com/stm32f4-discovery
 
 http://www.st.com/web/catalog/tools/FM116/SC959/SS1532/LN1848/PF252419
 ### USB Cable
-For powering up and flashing software, the host computer needs to be connected to the STM32F4Discovery platform via USB cable, which is typically included in the STM32F4Discovery accesory kit.
+For powering up and flashing software, the host computer needs to be connected to the STM32F4Discovery platform via USB cable, which is typically included in the STM32F4Discovery accessory kit.
 
 ### Ethernet Cable
 ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected to a host computer, on which there is a ROS master.
@@ -20,9 +20,11 @@ ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected
 ### Optional: Ultrasonic Sensor HC-SR04
 <img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/HC-SR04.jpg" width="350" />
 
-The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasonic sensor is being used, HC-SR04 library may have to be modified.
+The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasonic sensor is being used, HC-SR04 library may have to be modified. For interfacing the sensor to STM32F4Discovery, four wires are required.
 
 ### Optional: IMU Sensor MPU-6050
+
+The sensor MPU-6050 (GY-521) is required for the IMU sensor example. For interfacing the sensor, five wires and two resistors (e.g. 10 kOhm resistors) are required.
 
 ## Download and Install CodeSourcery ARM Toolchain (Compiler)
 
