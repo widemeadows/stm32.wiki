@@ -9,7 +9,7 @@ HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect T
 VCC: 5V, GND: GND, SCL: PB6, SDA: PB7, ADD: GND
 
 ## Running the Tutorials
-Copy the rosembedded_tutorials folder in the repository to your catkin workspace's src folder. 
+Running the tutorial assumes that you have installed ROS and created a catkin workspace. Go to <a href="http://wiki.ros.org/ROS/Installation">ROS Installation</a> if ROS is not set up in your system. Afterwards, copy the rosembedded_tutorials folder in the repository to your catkin workspace's src folder. 
 ```
 user@linux:~/Projects/stm32$ cp -a rosembedded_tutorials ~/catkin_ws/src
 ```
