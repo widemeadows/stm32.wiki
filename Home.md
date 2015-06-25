@@ -104,3 +104,6 @@ For flashing the code to an STM32F4Discovery, connect the board to computer's US
 ```
 user@linux:/home/user/workspace/stm32/bin$ make flash
 ```
+
+## ROS Embedded Tutorial
+Here is a <a href="https://github.com/bosch-ros-pkg/stm32/wiki/ROS-Embedded-Tutorials">link</a> to ROS nodes for displaying ultrasonic or IMU sensor outputs on PC.
