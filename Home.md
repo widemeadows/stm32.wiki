@@ -1,6 +1,8 @@
 # How to Setup
 In this wiki, we give a tutorial on how to compile and flash the software to STM32F4Discovery. The tutorial assumes that the developer uses a Linux PC. With small modifications, developers using other OSs can also make use of this tutorial.
 
+After setting up the system, STM32F4Discovery can be connected to a PC. Here is a <a href="https://github.com/bosch-ros-pkg/stm32/wiki/ROS-Embedded-Tutorials">tutorial</a> for displaying ultrasonic or IMU sensor outputs on PC.
+
 ## Required Hardware
 ### Embedded platform
 ![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
@@ -106,4 +108,3 @@ user@linux:/home/user/workspace/stm32/bin$ make flash
 ```
 
 ## ROS Embedded Tutorial
-Here is a <a href="https://github.com/bosch-ros-pkg/stm32/wiki/ROS-Embedded-Tutorials">link</a> to ROS nodes for displaying ultrasonic or IMU sensor outputs on PC.
