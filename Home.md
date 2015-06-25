@@ -1,5 +1,5 @@
 # How to Setup
-This tutorial gives details on how to compile and flash the software to STM32F4Discovery. The tutorial assumes that the developer uses a Linux PC. With small modifications, developers using other OSs can also make use of this tutorial.
+In this wiki, we give a tutorial on how to compile and flash the software to STM32F4Discovery. The tutorial assumes that the developer uses a Linux PC. With small modifications, developers using other OSs can also make use of this tutorial.
 
 ## Required Hardware
 ### Embedded platform
