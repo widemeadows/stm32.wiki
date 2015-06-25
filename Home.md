@@ -26,8 +26,7 @@ The sensor HC-SR04 is required for the ultrasonic sensor example. If another ult
 
 ## Download and Install CodeSourcery ARM Toolchain (Compiler)
 
-Download the compiler from here:
-https://sourcery.mentor.com/sgpp/lite/arm/portal/package9740/public/arm-none-eabi/arm-2011.09-69-arm-none-eabi-i686-pc-linux-gnu.tar.bz2
+Download the compiler from <a href="https://sourcery.mentor.com/sgpp/lite/arm/portal/package9740/public/arm-none-eabi/arm-2011.09-69-arm-none-eabi-i686-pc-linux-gnu.tar.bz2">here</a>.
 
 Then extract the compiler software into /opt/CodeSourcery directory.
 ```
