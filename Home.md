@@ -18,7 +18,7 @@ ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected
 ### Optional: Ultrasonic Sensor HC-SR04
 <img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/HC-SR04.jpg" width="350" />
 
-The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasound sensor is being used, HC-SR04 library may have to be modified.
+The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasonic sensor is being used, HC-SR04 library may have to be modified.
 
 ### Optional: IMU Sensor MPU-6050
 
