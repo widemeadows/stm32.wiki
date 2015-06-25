@@ -8,7 +8,7 @@ HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect T
 ### Pin locations for IMU sensor MPU-6050
 VCC: 5V, GND: GND, SCL: PB6, SDA: PB7, ADD: GND
 
-## How to Setup
+## Running the Tutorials
 Copy the rosembedded_tutorials folder in the repository to your catkin workspace's src folder. 
 ```
 user@linux:~/Projects/stm32$ cp -a rosembedded_tutorials ~/catkin_ws/src
