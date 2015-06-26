@@ -87,23 +87,23 @@ If your system cannot locate arm gcc binaries by default, you have to specify th
 set(TOOLCHAIN_PATH "")
 ```
 
-Then create a directory named bin and go to that directory.
+Then create a directory named build and go to that directory.
 ```
-user@linux:/home/user/workspace/stm32$ mkdir bin
-user@linux:/home/user/workspace/stm32$ cd bin
+user@linux:/home/user/workspace/stm32$ mkdir build
+user@linux:/home/user/workspace/stm32$ cd build
 ```
 
 Afterwards, call cmake command to generate a makefile.
 ```
-user@linux:/home/user/workspace/stm32/bin$ cmake ..
+user@linux:/home/user/workspace/stm32/build$ cmake ..
 ```
 
 For compiling the code, call the make command.
 ```
-user@linux:/home/user/workspace/stm32/bin$ make
+user@linux:/home/user/workspace/stm32/build$ make
 ```
 
 For flashing the code to an STM32F4Discovery, connect the board to computer's USB port and call the make flash command.
 ```
-user@linux:/home/user/workspace/stm32/bin$ make flash
+user@linux:/home/user/workspace/stm32/build$ make flash
 ```
