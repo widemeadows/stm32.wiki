@@ -1,4 +1,6 @@
-## System Settings
+## Wiring
+Connect STM32F4Discovery to your PC using an Ethernet cable.
+
 ### IP Address
 Currently, STM32F4Discovery has the static IP address 10.3.84.99 and expects the remote device to have an IP address 10.3.84.100. For interfacing it with your computer, go to your network settings and set static IP address 10.3.84.100 with netmask 255.255.255.0.
 
