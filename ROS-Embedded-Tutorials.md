@@ -24,7 +24,7 @@ user@linux:~/Projects/stm32$ cd ~/catkin_ws
 user@linux:~/catkin_ws$ catkin_make
 ```
 
-Initialize ROS master if it was not initialized.
+Initialize ROS master if it was not initialized. It is important that STM32F4Discovery is initialized after master node is initialized. Reset STM32F4Discovery if necessary.
 ```
 user@linux:~/catkin_ws$ roscore
 ```
