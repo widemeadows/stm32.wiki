@@ -1,3 +1,5 @@
+Here are the steps for setting up the compiler toolchain and flash programming software manually (without using the setup.sh script).
+
 ## Download and Install CodeSourcery ARM Toolchain (Compiler)
 
 Download the compiler from <a href="https://sourcery.mentor.com/sgpp/lite/arm/portal/package9740/public/arm-none-eabi/arm-2011.09-69-arm-none-eabi-i686-pc-linux-gnu.tar.bz2">here</a>.
