@@ -29,7 +29,7 @@ The sensor MPU-6050 (GY-521) is required for the IMU sensor example. For interfa
 
 
 ## Setting Up Compiler Toolchain and Flash Programming Software
-For manual setup, click <a href="https://github.com/bosch-ros-pkg/stm32/wiki/Setting-Up-ARM-GCC-Compiler-and-STLink-Flash-Programmer">here</a>. For automatic setup, first clone the repository to your workspace.
+For manual setup, click <a href="https://github.com/bosch-ros-pkg/stm32/wiki/Setting-Up-ARM-GCC-Compiler-and-STLink-Flash-Programmer-Manually">here</a>. For automatic setup, first clone the repository to your workspace.
 ```
 user@linux:/home/user/workspace$ git clone ...
 user@linux:/home/user/workspace$ cd stm32
