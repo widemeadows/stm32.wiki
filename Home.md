@@ -69,7 +69,9 @@ For only compiling the code, call the make command.
 user@linux:/home/user/workspace/stm32/build$ make
 ```
 
-For both compiling and flashing the code to an STM32F4Discovery, connect the board to computer's USB port and call the make flash command.
+For both compiling and flashing the code to an STM32F4Discovery, connect the board to computer's USB port and call the make flash command. While flashing, the LED LD1 should be blinking green and red. After flashing is complete, the LED will become red.
 ```
 user@linux:/home/user/workspace/stm32/build$ make flash
 ```
+
+After flashing the software to STM32, make sure that the green LED (LD4) is blinking. If not, reset the device for it to start blinking.
