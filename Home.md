@@ -23,6 +23,7 @@ ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected
 The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasonic sensor is being used, HC-SR04 library may have to be modified. For interfacing the sensor to STM32F4Discovery, four wires are required.
 
 ### Optional: IMU Sensor MPU-6050
+<img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/GY-521.png" width="250" />
 
 The sensor MPU-6050 (GY-521) is required for the IMU sensor example. For interfacing the sensor, five wires and two resistors (e.g. 10 kOhm resistors) are required.
 
