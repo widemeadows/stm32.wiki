@@ -1,8 +1,10 @@
 ## Wiring
-Connect STM32F4Discovery to your PC using an Ethernet cable.
+Connect STM32F4Discovery to your PC using an Ethernet cable. The Ethernet input is located on the base board, which has multiple peripherals.
 
 ### IP Address
 Currently, STM32F4Discovery has the static IP address 10.3.84.99 and expects the remote device to have an IP address 10.3.84.100. For interfacing it with your computer, go to your network settings and set static IP address 10.3.84.100 with netmask 255.255.255.0.
+
+<img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32pinout.png" />
 
 ### Pin Locations for Ultrasonic Sensor HC-SR04
 HC-SR04 has four pins: VCC (5V), ground, echo, and trigger. You should connect VCC to STM32F4Discovery's 5V power supply and GND to STM32F4Discovery's ground pin. Then you should connect Trigger to PC6 and Echo to PA0 on STM32F4Discovery.
