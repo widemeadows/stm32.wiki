@@ -5,7 +5,7 @@ After setting up the system, STM32F4Discovery can be connected to a PC. Here is 
 
 ## Required Hardware
 ### Embedded platform
-![](https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/stm32f4_discovery_pinout.jpg)
+![](https://github.com/bosch-ros-pkg/stm32/blob/master/doc/stm32f4_discovery_pinout.jpg)
 
 The embedded software runs on an STM32F4Discovery board. For further details:
 http://www.st.com/stm32f4-discovery
@@ -18,12 +18,12 @@ For powering up and flashing software, the host computer needs to be connected t
 ROS messages are transmitted over Ethernet. STM32F4Discovery should be connected to a host computer, on which there is a ROS master.
 
 ### Optional: Ultrasonic Sensor HC-SR04
-<img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/HC-SR04.jpg" width="350" />
+<img src="https://github.com/bosch-ros-pkg/stm32/blob/master/doc/HC-SR04.jpg" width="350" />
 
 The sensor HC-SR04 is required for the ultrasonic sensor example. If another ultrasonic sensor is being used, HC-SR04 library may have to be modified. For interfacing the sensor to STM32F4Discovery, four wires are required.
 
 ### Optional: IMU Sensor MPU-6050
-<img src="https://github.com/bosch-ros-pkg/stm32/blob/refactored/doc/GY-521.png" width="250" />
+<img src="https://github.com/bosch-ros-pkg/stm32/blob/master/doc/GY-521.png" width="250" />
 
 The sensor MPU-6050 (GY-521) is required for the IMU sensor example. For interfacing the sensor, five wires and two resistors (e.g. 10 kOhm resistors) are required.
 
