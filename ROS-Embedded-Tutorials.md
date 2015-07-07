@@ -120,3 +120,28 @@ void ultrasonic_sensor(void* params)
     // Code never reaches here, deleting allocated memory is not necessary.
 }
 ```
+
+Note: FreeRTOS requires the task to be active all the time or being terminated after it is finished executing. For this purpose, use a void loop as below if no loop is necessary in your code.
+
+``` cpp
+void voidLoop()
+{
+
+}
+
+void ultrasonic_sensor(void* params)
+{
+    // Register node in the ROS system and create a publisher with ultrasound topic.
+    ros::Node* n = new ros::Node("ultrasonic_sensor");
+    ultrasonic_pub = new ros::Publisher;
+    ultrasonic_pub->advertise<Range>(n, "ultrasound");
+
+    // Initialize sensor.
+    HCSR04::init();
+
+    // Define periodic loop as void loop.
+    spinLoop(voidLoop, 60000);
+
+    // Code never reaches here, deleting allocated memory is not necessary.
+}
+```
