@@ -121,6 +121,36 @@ void ultrasonic_sensor(void* params)
 }
 ```
 
+A node for processing ultrasonic sensor values on PC would look as follows:
+``` cpp
+#include "ros/ros.h"
+#include "sensor_msgs/Range.h"
+
+/**
+ * This tutorial demonstrates simple receipt of messages over the ROS system.
+ */
+// %Tag(CALLBACK)%
+void chatterCallback(const sensor_msgs::Range::ConstPtr& msg)
+{
+  ROS_INFO("Range: %f min_range: %f max_range: %f", msg->range, msg->min_range, msg->max_range);
+}
+// %EndTag(CALLBACK)%
+
+int main(int argc, char **argv)
+{
+  ros::init(argc, argv, "ultrasonic_listener");
+  ros::NodeHandle n;
+   
+  // Transport hint must be unreliable since STM32 can only communicate via UDPROS.
+  ros::Subscriber sub = n.subscribe("ultrasound", 1000, chatterCallback, ros::TransportHints().unreliable());
+  
+  ros::spin();
+
+  return 0;
+}
+```
+
+
 Note: FreeRTOS requires the task to be active all the time or being terminated after it is finished executing. For this purpose, use a void loop as below if no loop is necessary in your code.
 
 ``` cpp
@@ -145,3 +175,4 @@ void ultrasonic_sensor(void* params)
     // Code never reaches here, deleting allocated memory is not necessary.
 }
 ```
+
