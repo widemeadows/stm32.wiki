@@ -126,15 +126,10 @@ A node for processing ultrasonic sensor values on PC would look as follows:
 #include "ros/ros.h"
 #include "sensor_msgs/Range.h"
 
-/**
- * This tutorial demonstrates simple receipt of messages over the ROS system.
- */
-// %Tag(CALLBACK)%
-void chatterCallback(const sensor_msgs::Range::ConstPtr& msg)
+void ultrasonicCallback(const sensor_msgs::Range::ConstPtr& msg)
 {
   ROS_INFO("Range: %f min_range: %f max_range: %f", msg->range, msg->min_range, msg->max_range);
 }
-// %EndTag(CALLBACK)%
 
 int main(int argc, char **argv)
 {
@@ -142,7 +137,7 @@ int main(int argc, char **argv)
   ros::NodeHandle n;
    
   // Transport hint must be unreliable since STM32 can only communicate via UDPROS.
-  ros::Subscriber sub = n.subscribe("ultrasound", 1000, chatterCallback, ros::TransportHints().unreliable());
+  ros::Subscriber sub = n.subscribe("ultrasound", 1000, ultrasonicCallback, ros::TransportHints().unreliable());
   
   ros::spin();
 
