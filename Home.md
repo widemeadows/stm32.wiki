@@ -40,6 +40,8 @@ Run the setup.sh script, specifying an install directory (/home/user/stm32-tools
 user@linux:/home/user/workspace/stm32$ ./setup.sh /home/user/stm32-tools
 user@linux:/home/user/workspace/stm32$ source ~/.bashrc
 ```
+if you have some error autoreconfig: not found 
+https://help.ubuntu.com/community/CompilingSoftware
 
 ## Compiling the Code
 First, clone this repository to your workspace if you haven't already done so.
