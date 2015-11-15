@@ -1,3 +1,5 @@
+WARNING: THIS WIKI PAGE IS DEPRECATED, THE INSTRUCTIONS MAY BE MISLEADING!
+
 Here are the steps for setting up the compiler toolchain and flash programming software manually (without using the setup.sh script).
 
 ## Download and Install CodeSourcery ARM Toolchain (Compiler)
