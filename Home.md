@@ -30,26 +30,53 @@ The sensor MPU-6050 (GY-521) is required for the IMU sensor example. For interfa
 
 
 ## Setting Up Compiler Toolchain and Flash Programming Software
-For manual setup, click <a href="https://github.com/bosch-ros-pkg/stm32/wiki/Setting-Up-ARM-GCC-Compiler-and-STLink-Flash-Programmer-Manually">here</a>. For automatic setup, first clone the repository to your workspace.
+First clone the repository to your workspace. The example assumes that the user has a directory called workspace in their home directory.
 ```
-user@linux:/home/user/workspace$ git clone ...
-user@linux:/home/user/workspace$ cd stm32
+user@linux:~/workspace$ git clone ...
+user@linux:~/workspace$ cd stm32
 ```
-Run the setup.sh script, specifying an install directory (/home/user/stm32-tools below), and source the ~/.bashrc file
+
+### Download and Install CodeSourcery ARM Toolchain (Compiler)
+Install the pre-built compiler toolchain for ARM Cortex-M. On Ubuntu, we can do this easily from an Ubuntu Personal Package Archive (PPA) maintained by Terry Guo of ARM:
 ```
-user@linux:/home/user/workspace/stm32$ ./setup.sh /home/user/stm32-tools
-user@linux:/home/user/workspace/stm32$ source ~/.bashrc
+sudo apt-get install software-properties-common
+sudo apt-add-repository -y ppa:terry.guo/gcc-arm-embedded
+sudo apt-get update
+sudo apt-get install gcc-arm-none-eabi
 ```
-if you have some error autoreconfig: not found 
-https://help.ubuntu.com/community/CompilingSoftware
+(The above instructions are taken from https://github.com/ros2/freertps/wiki/Prerequisites)
+
+### Download and Install STLink Flash Programmer Software
+In the root directory of the repository, clone the stlink software. 
+```
+user@linux:~/workspace$ cd stm32
+user@linux:~/workspace/stm32$ git clone git://github.com/texane/stlink.git
+```
+
+Go to the stlink directory and compile the software. Before compiling, make sure that the packages autoconf automake pkg-config libusb-1.0-0-dev are installed.
+```
+user@linux:~/workspace/stm32$ cd stlink
+user@linux:~/workspace/stm32$ sudo apt-get install autoconf automake pkg-config libusb-1.0-0-dev
+user@linux:~/workspace/stm32/stlink$ ./autogen.sh
+user@linux:~/workspace/stm32/stlink$ ./configure
+user@linux:~/workspace/stm32/stlink$ make
+```
+
+If you have some error such as "autoreconfig: not found", this means that the package autoconf is missing. See: https://help.ubuntu.com/community/CompilingSoftware
+
+Set necessary environment variables. (~ stands for /home/user)
+```
+user@linux:~/workspace/stm32/stlink$ echo PATH=\"$PATH:/home/user/workspace/stm32/stlink\" >> ~/.bashrc
+user@linux:~/workspace/stm32/stlink$ source ~/.bashrc
+```
 
 ## Compiling the Code
 First, clone this repository to your workspace if you haven't already done so.
 ```
-user@linux:/home/user/workspace$ git clone ...
-user@linux:/home/user/workspace$ cd stm32
+user@linux:~/workspace$ git clone ...
+user@linux:~/workspace$ cd stm32
 ```
-If your system cannot locate arm gcc binaries by default, you have to specify the absolute path for the toolchain in CMakeLists.txt. For this, open CMakeLists.txt and modify the following lines accordingly. (# means that the line is commented out.)
+If your system cannot locate arm gcc binaries by default (for instance if you haven't installed the arm gcc compiler using apt-get but have set it up manually), you have to specify the absolute path for the toolchain in CMakeLists.txt. For this, open CMakeLists.txt and modify the following lines accordingly. (# means that the line is commented out.) 
 ```
 # Default Toolchain Path
 #set(TOOLCHAIN_PATH "/opt/CodeSourcery/arm-2011.09/bin/")
@@ -58,23 +85,25 @@ set(TOOLCHAIN_PATH "")
 
 Then create a directory named build and go to that directory.
 ```
-user@linux:/home/user/workspace/stm32$ mkdir build
-user@linux:/home/user/workspace/stm32$ cd build
+user@linux:~/workspace/stm32$ mkdir build
+user@linux:~/workspace/stm32$ cd build
 ```
 
 Afterwards, call cmake command to generate a makefile.
 ```
-user@linux:/home/user/workspace/stm32/build$ cmake ..
+user@linux:~/workspace/stm32/build$ cmake ..
 ```
 
 For only compiling the code, call the make command.
 ```
-user@linux:/home/user/workspace/stm32/build$ make
+user@linux:~/workspace/stm32/build$ make
 ```
 
-For both compiling and flashing the code to an STM32F4Discovery, connect the board to computer's USB port and call the make flash command. While flashing, the LED LD1 should be blinking green and red. After flashing is complete, the LED will become red.
+For both compiling and flashing the code to an STM32F4Discovery, connect the board to computer's USB port and call the make flash command. While flashing, the LED LD1 should be blinking green and red. After flashing is complete, the LED will become red. 
+
+Warning: make flash requires stlink software to be installed (see the instructions above).
 ```
-user@linux:/home/user/workspace/stm32/build$ make flash
+user@linux:~/workspace/stm32/build$ make flash
 ```
 
 After flashing the software to STM32, make sure that the green LED (LD4) is blinking. If not, reset the device for it to start blinking.
