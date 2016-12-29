@@ -59,7 +59,7 @@ user@linux:~/workspace/stm32$ cd stlink
 user@linux:~/workspace/stm32$ sudo apt-get install autoconf automake pkg-config libusb-1.0-0-dev
 user@linux:~/workspace/stm32/stlink$ make
 user@linux:~/workspace/stm32/stlink$ cd build/Release
-user@linux:~/workspace/stm32/stlink$ cp st-* /usr/local/bin
+user@linux:~/workspace/stm32/stlink/build/Release$ cp st-* /usr/local/bin
 ```
 
 If you have some error such as "autoreconfig: not found", this means that the package autoconf is missing. See: https://help.ubuntu.com/community/CompilingSoftware
