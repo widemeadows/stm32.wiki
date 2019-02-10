@@ -37,12 +37,12 @@ user@linux:~/workspace$ cd stm32
 ```
 
 ### Download and Install CodeSourcery ARM Toolchain (Compiler)
-Install the pre-built compiler toolchain for ARM Cortex-M. On Ubuntu, we can do this easily from an Ubuntu Personal Package Archive (PPA) maintained by Terry Guo of ARM:
+Next, let's install the pre-built compiler toolchain for ARM Cortex-M. On Ubuntu, we can do this easily from an Ubuntu Personal Package Archive (PPA) maintained by “GCC ARM Embedded Maintainers” team:
 ```
 sudo apt-get install software-properties-common
-sudo apt-add-repository -y ppa:terry.guo/gcc-arm-embedded
+sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
 sudo apt-get update
-sudo apt-get install gcc-arm-none-eabi
+sudo apt-get install gcc-arm-embedded
 ```
 (The above instructions are taken from https://github.com/ros2/freertps/wiki/Prerequisites)
 
